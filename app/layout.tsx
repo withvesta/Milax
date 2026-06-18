@@ -5,9 +5,10 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Milax Enterprises Limited",
+  title: "Milax Enterprises Limited  ",
   description: "Premium stationery supplies, office support, custom branding, and professional installation services.",
 };
+
 
 export default function RootLayout({
   children,

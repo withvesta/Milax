@@ -299,3 +299,60 @@ BEGIN
   GROUP BY o.status;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- ==========================================
+-- 15. Storage Buckets & Policies Setup
+-- ==========================================
+
+-- Create the product-images bucket
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('product-images', 'product-images', true)
+ON CONFLICT (id) DO NOTHING;
+
+-- Create the service-files bucket
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('service-files', 'service-files', true)
+ON CONFLICT (id) DO NOTHING;
+
+-- Drop existing policies to prevent conflicts
+DROP POLICY IF EXISTS "Allow public read access to product-images" ON storage.objects;
+DROP POLICY IF EXISTS "Allow admin to manage product-images" ON storage.objects;
+DROP POLICY IF EXISTS "Allow public read access to service-files" ON storage.objects;
+DROP POLICY IF EXISTS "Allow authenticated users to upload service-files" ON storage.objects;
+DROP POLICY IF EXISTS "Allow owners and admins to manage service-files" ON storage.objects;
+
+-- Policies for product-images
+CREATE POLICY "Allow public read access to product-images"
+ON storage.objects FOR SELECT
+USING (bucket_id = 'product-images');
+
+CREATE POLICY "Allow admin to manage product-images"
+ON storage.objects FOR ALL
+TO authenticated
+USING (bucket_id = 'product-images' AND public.is_admin())
+WITH CHECK (bucket_id = 'product-images' AND public.is_admin());
+
+-- Policies for service-files
+CREATE POLICY "Allow public read access to service-files"
+ON storage.objects FOR SELECT
+USING (bucket_id = 'service-files');
+
+CREATE POLICY "Allow authenticated users to upload service-files"
+ON storage.objects FOR INSERT
+TO authenticated
+WITH CHECK (
+  bucket_id = 'service-files' 
+  AND (storage.foldername(name))[1] = auth.uid()::text
+);
+
+CREATE POLICY "Allow owners and admins to manage service-files"
+ON storage.objects FOR ALL
+TO authenticated
+USING (
+  bucket_id = 'service-files' 
+  AND ((storage.foldername(name))[1] = auth.uid()::text OR public.is_admin())
+)
+WITH CHECK (
+  bucket_id = 'service-files' 
+  AND ((storage.foldername(name))[1] = auth.uid()::text OR public.is_admin())
+);
