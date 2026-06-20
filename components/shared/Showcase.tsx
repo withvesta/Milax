@@ -48,9 +48,10 @@ export default function Showcase() {
       try {
         const supabase = createClient()
         const { data, error } = await supabase
-          .from('showcase_items')
-          .select('title, description, image_url')
-          .order('display_order', { ascending: true })
+          .from('products')
+          .select('name, description, images, sku')
+          .like('sku', 'flyer-%')
+          .order('sku', { ascending: true })
 
         if (error) {
           // Graceful fallback to default CDN URLs
@@ -60,8 +61,8 @@ export default function Showcase() {
 
         if (data && data.length > 0) {
           setFlyers(data.map(item => ({
-            src: item.image_url,
-            title: item.title,
+            src: item.images && item.images[0] ? item.images[0] : '',
+            title: item.name,
             desc: item.description || ''
           })))
         }
