@@ -1,38 +1,79 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { X, ZoomIn } from 'lucide-react'
+import { createClient } from '@/lib/supabase/client'
+
+interface ShowcaseItem {
+  src: string
+  title: string
+  desc: string
+}
+
+const FALLBACK_FLYERS: ShowcaseItem[] = [
+  {
+    src: 'https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-1.jpg',
+    title: 'Printing & Photocopy Offerings',
+    desc: 'General stationery, NSSF, SHA, and KRA services guide.'
+  },
+  {
+    src: 'https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-2.jpg',
+    title: 'Milax Corporate Catalog',
+    desc: 'Helb application, payslips, and business registration.'
+  },
+  {
+    src: 'https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-3.jpg',
+    title: 'Printers & Custom Apparel',
+    desc: 'T-shirt printing, receipt books, and wedding cards.'
+  },
+  {
+    src: 'https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-4.jpg',
+    title: '3D Signs & Trophies',
+    desc: 'Garment printing, light boxes, plaques, and customized notebooks.'
+  },
+  {
+    src: 'https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-5.jpg',
+    title: '2026 Calendar & Contact Hub',
+    desc: 'Complete 2026 calendar and key local contact lines.'
+  }
+]
 
 export default function Showcase() {
   const [activeImage, setActiveImage] = useState<string | null>(null)
+  const [flyers, setFlyers] = useState<ShowcaseItem[]>(FALLBACK_FLYERS)
+  const [loading, setLoading] = useState(true)
 
-  const flyers = [
-    {
-      src: '/images/flyer-1.jpg',
-      title: 'Printing & Photocopy Offerings',
-      desc: 'General stationery, NSSF, SHA, and KRA services guide.'
-    },
-    {
-      src: '/images/flyer-2.jpg',
-      title: 'Milax Corporate Catalog',
-      desc: 'Helb application, payslips, and business registration.'
-    },
-    {
-      src: '/images/flyer-3.jpg',
-      title: 'Printers & Custom Apparel',
-      desc: 'T-shirt printing, receipt books, and wedding cards.'
-    },
-    {
-      src: '/images/flyer-4.jpg',
-      title: '3D Signs & Trophies',
-      desc: 'Garment printing, light boxes, plaques, and customized notebooks.'
-    },
-    {
-      src: '/images/flyer-5.jpg',
-      title: '2026 Calendar & Contact Hub',
-      desc: 'Complete 2026 calendar and key local contact lines.'
+  useEffect(() => {
+    async function fetchShowcaseItems() {
+      try {
+        const supabase = createClient()
+        const { data, error } = await supabase
+          .from('showcase_items')
+          .select('title, description, image_url')
+          .order('display_order', { ascending: true })
+
+        if (error) {
+          // Graceful fallback to default CDN URLs
+          console.warn('Could not load showcase from database, falling back to CDN:', error.message)
+          return
+        }
+
+        if (data && data.length > 0) {
+          setFlyers(data.map(item => ({
+            src: item.image_url,
+            title: item.title,
+            desc: item.description || ''
+          })))
+        }
+      } catch (err) {
+        console.warn('Error fetching showcase items:', err)
+      } finally {
+        setLoading(false)
+      }
     }
-  ]
+
+    fetchShowcaseItems()
+  }, [])
 
   return (
     <>
