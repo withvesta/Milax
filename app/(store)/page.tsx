@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { ArrowRight, FileText, CheckCircle, Package, Settings, Sparkles } from 'lucide-react'
+import Showcase from '@/components/shared/Showcase'
 
 // Resilient fallback products if database is not seeded yet
 const fallbackProducts = [
@@ -94,6 +95,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Brand Showcase Section */}
+      <Showcase />
 
       {/* 2. Categories Section */}
       {categories.length > 0 && (
