@@ -6,7 +6,7 @@ import { useRouter, usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { useCartStore } from '@/lib/store/cart'
 import CartDrawer from './CartDrawer'
-import { ShoppingCart, User, Menu, X, LogOut, LayoutDashboard, Briefcase, FileText } from 'lucide-react'
+import { ShoppingCart, User, Menu, X, LogOut, LayoutDashboard, Briefcase, FileText, Home, Package, Settings } from 'lucide-react'
 
 export default function Navbar() {
   const router = useRouter()
@@ -91,7 +91,6 @@ export default function Navbar() {
   const navLinks = [
     { name: 'Products', href: '/products' },
     { name: 'Services', href: '/services' },
-    { name: 'Admin', href: '/admin/dashboard' },
   ]
 
   return (
@@ -239,6 +238,68 @@ export default function Navbar() {
           </div>
         )}
       </header>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#1B4F72] border-t border-white/10 shadow-lg px-2 pb-safe bg-opacity-95 backdrop-blur-md">
+        <div className="flex justify-around items-center h-16">
+          <Link
+            href="/"
+            className={`flex flex-col items-center justify-center flex-1 h-full transition-all ${
+              pathname === '/' ? 'text-[#F39C12] scale-105' : 'text-gray-300 hover:text-white'
+            }`}
+          >
+            <Home className="w-5 h-5" />
+            <span className="text-[10px] font-bold mt-1">Home</span>
+          </Link>
+
+          <Link
+            href="/products"
+            className={`flex flex-col items-center justify-center flex-1 h-full transition-all ${
+              pathname?.startsWith('/products') ? 'text-[#F39C12] scale-105' : 'text-gray-300 hover:text-white'
+            }`}
+          >
+            <Package className="w-5 h-5" />
+            <span className="text-[10px] font-bold mt-1">Shop</span>
+          </Link>
+
+          <Link
+            href="/services"
+            className={`flex flex-col items-center justify-center flex-1 h-full transition-all ${
+              pathname?.startsWith('/services') ? 'text-[#F39C12] scale-105' : 'text-gray-300 hover:text-white'
+            }`}
+          >
+            <Settings className="w-5 h-5" />
+            <span className="text-[10px] font-bold mt-1">Services</span>
+          </Link>
+
+          <Link
+            href="/orders"
+            className={`flex flex-col items-center justify-center flex-1 h-full transition-all ${
+              pathname?.startsWith('/orders') ? 'text-[#F39C12] scale-105' : 'text-gray-300 hover:text-white'
+            }`}
+          >
+            <FileText className="w-5 h-5" />
+            <span className="text-[10px] font-bold mt-1">Orders</span>
+          </Link>
+
+          <button
+            onClick={() => setCartOpen(true)}
+            className={`flex flex-col items-center justify-center flex-1 h-full relative transition-all ${
+              cartOpen ? 'text-[#F39C12] scale-105' : 'text-gray-300 hover:text-white'
+            }`}
+          >
+            <div className="relative">
+              <ShoppingCart className="w-5 h-5" />
+              {cartCount > 0 && (
+                <span className="absolute -top-1.5 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#F39C12] text-[9px] font-bold text-[#1A1A2E] ring-1 ring-[#1B4F72]">
+                  {cartCount}
+                </span>
+              )}
+            </div>
+            <span className="text-[10px] font-bold mt-1">Cart</span>
+          </button>
+        </div>
+      </nav>
 
       {/* Cart Drawer */}
       <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />

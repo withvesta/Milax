@@ -39,25 +39,15 @@ export async function middleware(request: NextRequest) {
       return supabaseResponse
     }
 
-    // 2. Fetch the allowed password from the internal API
-    let allowedPassword = 'MalixKK' // default fallback
-    try {
-      const origin = request.nextUrl.origin
-      const res = await fetch(`${origin}/api/admin/password`)
-      if (res.ok) {
-        const data = await res.json()
-        if (data && data.password) {
-          allowedPassword = data.password
-        }
-      }
-    } catch (err) {
-      console.error('Middleware: Error fetching admin password:', err)
+    // 2. Verify user has the cookie present
+    const adminPasswordCookie = request.cookies.get('admin_password')?.value
+    if (!adminPasswordCookie) {
+      return NextResponse.redirect(new URL('/admin/login', request.url))
     }
 
-    // 3. Verify user has the correct cookie
-    const adminPasswordCookie = request.cookies.get('admin_password')?.value
-    if (adminPasswordCookie !== allowedPassword) {
-      return NextResponse.redirect(new URL('/admin/login', request.url))
+    // 3. Redirect /admin or /admin/ to dashboard
+    if (request.nextUrl.pathname === '/admin' || request.nextUrl.pathname === '/admin/') {
+      return NextResponse.redirect(new URL('/admin/dashboard', request.url))
     }
   }
 

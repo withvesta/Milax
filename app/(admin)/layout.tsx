@@ -1,4 +1,8 @@
+import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
 import Link from 'next/link'
+import fs from 'fs'
+import path from 'path'
 import {
   LayoutDashboard,
   Package,
@@ -11,11 +15,35 @@ import {
   Briefcase
 } from 'lucide-react'
 
+const CONFIG_PATH = path.join(process.cwd(), 'lib', 'admin-config.json')
+
+function getStoredPassword(): string {
+  try {
+    if (fs.existsSync(CONFIG_PATH)) {
+      const data = fs.readFileSync(CONFIG_PATH, 'utf-8')
+      const config = JSON.parse(data)
+      if (config && typeof config.password === 'string') {
+        return config.password
+      }
+    }
+  } catch (err) {
+    console.error('Error reading admin password config:', err)
+  }
+  return 'MalixKK' // Default fallback password
+}
+
 export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const cookieStore = cookies()
+  const adminPasswordCookie = cookieStore.get('admin_password')?.value
+  const allowedPassword = getStoredPassword()
+
+  if (adminPasswordCookie !== allowedPassword) {
+    redirect('/admin/login')
+  }
   const sidebarLinks = [
     { name: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
     { name: 'Products', href: '/admin/products', icon: Package },
