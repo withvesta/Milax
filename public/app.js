@@ -31,6 +31,11 @@ document.addEventListener("DOMContentLoaded", () => {
   updateItemOptions();
   highlightNavOnScroll();
   initSlider();
+
+  // Auto-open manager portal if URL contains '?admin=true' or '#admin'
+  if (window.location.search.includes('admin') || window.location.hash.includes('admin')) {
+    openManager();
+  }
 });
 
 // Initialize inventory from localStorage or seed defaults
