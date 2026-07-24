@@ -58,55 +58,34 @@
       <p class="section-desc">Click on any flyer or calendar below to view it in full screen and explore our custom branding and corporate stationery details.</p>
     </div>
     
-    <div class="products-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; justify-content: center;">
-      <div class="product-item-card" onclick="openLightbox('https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-1.jpg')" style="cursor: pointer; padding: 1.25rem; border-radius: var(--radius-lg); transition: transform 0.2s;">
-        <div style="width: 100%; aspect-ratio: 1/1.4; border-radius: var(--radius); overflow: hidden; background: #f1f5f9; position: relative;">
-          <img src="https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-1.jpg" alt="Milax Services Flyer" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
+    <div class="flyer-slider" id="flyer-slider" style="position: relative; width: 100%; max-width: 900px; margin: 0 auto; overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); background: #f1f5f9;">
+      <div class="flyer-track" id="flyer-track" style="display: flex; transition: transform 0.5s ease;">
+        <div class="flyer-slide" style="min-width: 100%;">
+          <img src="https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-1.jpg" alt="Milax Services Flyer" style="width: 100%; max-height: 520px; object-fit: contain; display: block; background: #0a0a0a;" loading="lazy" />
         </div>
-        <div style="margin-top: 1rem; text-align: center;">
-          <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--indigo); margin-bottom: 0.25rem;">Printing & Copy Flyer</h4>
-          <p style="font-size: 0.75rem; color: var(--gray); line-height: 1.4;">Stationery, NSSF, SHA, and KRA services guide.</p>
+        <div class="flyer-slide" style="min-width: 100%;">
+          <img src="https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-2.jpg" alt="Milax Corporate Catalog" style="width: 100%; max-height: 520px; object-fit: contain; display: block; background: #0a0a0a;" loading="lazy" />
         </div>
-      </div>
-
-      <div class="product-item-card" onclick="openLightbox('https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-2.jpg')" style="cursor: pointer; padding: 1.25rem; border-radius: var(--radius-lg); transition: transform 0.2s;">
-        <div style="width: 100%; aspect-ratio: 1/1.4; border-radius: var(--radius); overflow: hidden; background: #f1f5f9; position: relative;">
-          <img src="https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-2.jpg" alt="Milax Corporate Catalog" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
+        <div class="flyer-slide" style="min-width: 100%;">
+          <img src="https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-3.jpg" alt="Printers & Custom Apparel" style="width: 100%; max-height: 520px; object-fit: contain; display: block; background: #0a0a0a;" loading="lazy" />
         </div>
-        <div style="margin-top: 1rem; text-align: center;">
-          <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--indigo); margin-bottom: 0.25rem;">Corporate Catalog</h4>
-          <p style="font-size: 0.75rem; color: var(--gray); line-height: 1.4;">Helb application, payslips, and business registration.</p>
+        <div class="flyer-slide" style="min-width: 100%;">
+          <img src="https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-4.jpg" alt="Milax Branding Solutions" style="width: 100%; max-height: 520px; object-fit: contain; display: block; background: #0a0a0a;" loading="lazy" />
+        </div>
+        <div class="flyer-slide" style="min-width: 100%;">
+          <img src="https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-5.jpg" alt="Milax 2026 Calendar" style="width: 100%; max-height: 520px; object-fit: contain; display: block; background: #0a0a0a;" loading="lazy" />
         </div>
       </div>
-
-      <div class="product-item-card" onclick="openLightbox('https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-3.jpg')" style="cursor: pointer; padding: 1.25rem; border-radius: var(--radius-lg); transition: transform 0.2s;">
-        <div style="width: 100%; aspect-ratio: 1/1.4; border-radius: var(--radius); overflow: hidden; background: #f1f5f9; position: relative;">
-          <img src="https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-3.jpg" alt="Milax Printers & Stationery" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
-        </div>
-        <div style="margin-top: 1rem; text-align: center;">
-          <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--indigo); margin-bottom: 0.25rem;">Printers & Custom Apparel</h4>
-          <p style="font-size: 0.75rem; color: var(--gray); line-height: 1.4;">T-shirt printing, receipt books, and wedding cards.</p>
-        </div>
-      </div>
-
-      <div class="product-item-card" onclick="openLightbox('https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-4.jpg')" style="cursor: pointer; padding: 1.25rem; border-radius: var(--radius-lg); transition: transform 0.2s;">
-        <div style="width: 100%; aspect-ratio: 1/1.4; border-radius: var(--radius); overflow: hidden; background: #f1f5f9; position: relative;">
-          <img src="https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-4.jpg" alt="Milax Branding Solutions" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
-        </div>
-        <div style="margin-top: 1rem; text-align: center;">
-          <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--indigo); margin-bottom: 0.25rem;">3D Signs & Banners</h4>
-          <p style="font-size: 0.75rem; color: var(--gray); line-height: 1.4;">Light boxes, plaques, nameplates, and notebooks.</p>
-        </div>
-      </div>
-
-      <div class="product-item-card" onclick="openLightbox('https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-5.jpg')" style="cursor: pointer; padding: 1.25rem; border-radius: var(--radius-lg); transition: transform 0.2s;">
-        <div style="width: 100%; aspect-ratio: 1/1.4; border-radius: var(--radius); overflow: hidden; background: #f1f5f9; position: relative;">
-          <img src="https://dafvnfmdcioaaxyabjli.supabase.co/storage/v1/object/public/product-images/flyers/flyer-5.jpg" alt="Milax 2026 Calendar" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
-        </div>
-        <div style="margin-top: 1rem; text-align: center;">
-          <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--indigo); margin-bottom: 0.25rem;">2026 Calendar</h4>
-          <p style="font-size: 0.75rem; color: var(--gray); line-height: 1.4;">Complete 2026 calendar and key local contact lines.</p>
-        </div>
+      
+      <button class="slider-btn slider-prev" onclick="sliderPrev()" aria-label="Previous" style="position: absolute; top: 50%; left: 12px; transform: translateY(-50%); z-index: 10; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px;">&#10094;</button>
+      <button class="slider-btn slider-next" onclick="sliderNext()" aria-label="Next" style="position: absolute; top: 50%; right: 12px; transform: translateY(-50%); z-index: 10; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px;">&#10095;</button>
+      
+      <div class="slider-dots" id="slider-dots" style="position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
+        <span class="slider-dot active" onclick="goToSlide(0)" style="width: 8px; height: 8px; border-radius: 50%; background: var(--indigo, #4f46e5); cursor: pointer;"></span>
+        <span class="slider-dot" onclick="goToSlide(1)" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer;"></span>
+        <span class="slider-dot" onclick="goToSlide(2)" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer;"></span>
+        <span class="slider-dot" onclick="goToSlide(3)" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer;"></span>
+        <span class="slider-dot" onclick="goToSlide(4)" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer;"></span>
       </div>
     </div>
   </div>

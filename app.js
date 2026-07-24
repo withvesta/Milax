@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderStorefront();
   updateItemOptions();
   highlightNavOnScroll();
+  initSlider();
 });
 
 // Initialize inventory from localStorage or seed defaults
@@ -38,6 +39,41 @@ function initInventory() {
   if (!stored) {
     localStorage.setItem(STORAGE_INVENTORY_KEY, JSON.stringify(DEFAULT_INVENTORY));
   }
+}
+
+// ===== FLYER SLIDER LOGIC =====
+const totalSlides = 5;
+let sliderIndex = 0;
+let sliderTimer = null;
+
+function initSlider() {
+  goToSlide(0);
+  sliderTimer = setInterval(() => {
+    sliderNext();
+  }, 5000);
+}
+
+function goToSlide(index) {
+  sliderIndex = index;
+  const track = document.getElementById('flyer-track');
+  if (!track) return;
+  track.style.transform = `translateX(-${sliderIndex * 100}%)`;
+  
+  document.querySelectorAll('.slider-dot').forEach((dot, i) => {
+    if (i === sliderIndex) {
+      dot.style.background = 'var(--indigo, #4f46e5)';
+    } else {
+      dot.style.background = 'rgba(255,255,255,0.4)';
+    }
+  });
+}
+
+function sliderNext() {
+  goToSlide((sliderIndex + 1) % totalSlides);
+}
+
+function sliderPrev() {
+  goToSlide((sliderIndex - 1 + totalSlides) % totalSlides);
 }
 
 function getInventory() {
